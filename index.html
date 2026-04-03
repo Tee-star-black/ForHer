@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open Me When...</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap');
+
+    :root {
+      --blush: #f7d7de;
+      --rose: #b8405e;
+      --rose-deep: #8a2943;
+      --cream: #fff9f2;
+      --white: #ffffff;
+      --gold: #dfbe74;
+      --gold-soft: rgba(223, 190, 116, 0.25);
+      --text: #5b3140;
+      --text-soft: rgba(91, 49, 64, 0.78);
+      --card: rgba(255, 255, 255, 0.7);
+      --shadow: 0 24px 60px rgba(141, 53, 77, 0.16);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Quicksand", "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.96) 0, rgba(255, 255, 255, 0.4) 28%, transparent 50%),
+        radial-gradient(circle at 80% 15%, rgba(223, 190, 116, 0.18) 0, transparent 22%),
+        linear-gradient(140deg, #fff6f8 0%, #fcebed 30%, #fffaf5 62%, #f8dce3 100%);
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: auto;
+      width: 32rem;
+      height: 32rem;
+      border-radius: 50%;
+      filter: blur(18px);
+      opacity: 0.5;
+      pointer-events: none;
+      z-index: -2;
+      animation: drift 16s ease-in-out infinite alternate;
+    }
+
+    body::before {
+      top: -10rem;
+      left: -8rem;
+      background: radial-gradient(circle, rgba(248, 196, 207, 0.7), rgba(248, 196, 207, 0));
+    }
+
+    body::after {
+      right: -10rem;
+      bottom: -8rem;
+      background: radial-gradient(circle, rgba(255, 226, 192, 0.72), rgba(255, 226, 192, 0));
+      animation-duration: 18s;
+    }
+
+    .sparkles,
+    .hearts-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .sparkles::before,
+    .sparkles::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle, rgba(255, 255, 255, 0.85) 0 1.2px, transparent 1.2px),
+        radial-gradient(circle, rgba(223, 190, 116, 0.5) 0 1px, transparent 1px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.55) 0 1px, transparent 1px);
+      background-size: 180px 180px, 240px 240px, 320px 320px;
+      animation: twinkle 12s linear infinite;
+      opacity: 0.55;
+    }
+
+    .sparkles::after {
+      transform: scale(1.1);
+      animation-duration: 17s;
+      opacity: 0.35;
+    }
+
+    main {
+      position: relative;
+      width: min(1120px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 1.2rem 0 4rem;
+    }
+
+    section {
+      margin-top: 1.75rem;
+    }
+
+    .panel {
+      position: relative;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 249, 242, 0.84));
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+
+    .hero {
+      min-height: min(82vh, 860px);
+      display: grid;
+      align-items: center;
+      padding: clamp(2rem, 6vw, 4.5rem);
+      isolation: isolate;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: auto auto 8% 6%;
+      width: clamp(13rem, 24vw, 18rem);
+      aspect-ratio: 1;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.1) 70%, transparent 72%);
+      filter: blur(1px);
+      z-index: -1;
+    }
+
+    .hero__content {
+      display: grid;
+      gap: 1.3rem;
+      max-width: 700px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      width: fit-content;
+      padding: 0.6rem 1rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--rose);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: 0 14px 32px rgba(184, 64, 94, 0.12);
+    }
+
+    .eyebrow::before {
+      content: "\2665";
+      color: var(--gold);
+      font-size: 0.95rem;
+    }
+
+    h1,
+    h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: clamp(3.6rem, 10vw, 7rem);
+      color: var(--rose-deep);
+      text-shadow: 0 0 22px rgba(255, 255, 255, 0.7);
+    }
+
+    .hero p {
+      max-width: 56ch;
+      font-size: clamp(1.05rem, 2vw, 1.2rem);
+      line-height: 1.9;
+      color: var(--text-soft);
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      padding-top: 0.5rem;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font: inherit;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    .button--heart {
+      position: relative;
+      width: 168px;
+      height: 62px;
+      color: var(--white);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      background: linear-gradient(180deg, #d75a77, #b8405e);
+      clip-path: polygon(50% 100%, 18% 72%, 4% 45%, 8% 22%, 25% 8%, 42% 14%, 50% 28%, 58% 14%, 75% 8%, 92% 22%, 96% 45%, 82% 72%);
+      filter: drop-shadow(0 18px 28px rgba(184, 64, 94, 0.28));
+      margin-top: 0.35rem;
+    }
+
+    .button--heart span {
+      transform: translateY(-4px);
+    }
+
+    .button--heart:hover,
+    .button--heart:focus-visible {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 18px 40px rgba(184, 64, 94, 0.2);
+      outline: none;
+    }
+
+    .hero__note {
+      color: rgba(91, 49, 64, 0.68);
+      font-size: 0.96rem;
+    }
+
+    .open-me-shell,
+    .memory-shell {
+      padding: clamp(1.2rem, 4vw, 3rem);
+    }
+
+    .open-me-shell {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    .open-me-card,
+    .message-panel,
+    .memory-lock,
+    .memory-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(255, 248, 243, 0.92));
+      border: 1px solid rgba(216, 125, 148, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 20px 40px rgba(135, 55, 75, 0.08);
+    }
+
+    .open-me-card,
+    .message-panel {
+      padding: clamp(1.25rem, 3vw, 1.6rem);
+      border-radius: var(--radius-lg);
+    }
+
+    .open-me-card {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .open-me-card h2,
+    .message-panel h3,
+    .memory-card h3 {
+      color: var(--rose-deep);
+    }
+
+    .open-me-card h2,
+    .message-panel h3 {
+      font-size: clamp(2rem, 4vw, 3rem);
+    }
+
+    .open-me-card p,
+    .message-panel p,
+    .memory-card p {
+      line-height: 1.85;
+      color: var(--text-soft);
+    }
+
+    .open-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    .open-button,
+    .sorry-link {
+      position: relative;
+      min-height: 90px;
+      padding: 1rem 1rem 0.95rem;
+      border-radius: 18px;
+      color: var(--rose-deep);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 249, 242, 0.88));
+      border: 1px solid rgba(216, 125, 148, 0.16);
+      box-shadow: 0 18px 30px rgba(135, 55, 75, 0.08);
+      text-align: left;
+      text-decoration: none;
+      display: grid;
+      gap: 0.35rem;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .open-button:hover,
+    .open-button:focus-visible,
+    .sorry-link:hover,
+    .sorry-link:focus-visible {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 38px rgba(135, 55, 75, 0.14);
+      outline: none;
+    }
+
+    .open-button span,
+    .sorry-link span,
+    .message-tag,
+    .memory-card span {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(91, 49, 64, 0.56);
+      font-weight: 700;
+    }
+
+    .open-button strong,
+    .sorry-link strong {
+      font-size: 1rem;
+      line-height: 1.35;
+    }
+
+    .open-button--locked::after {
+      content: "Locked";
+      position: absolute;
+      top: 0.9rem;
+      right: 0.9rem;
+      padding: 0.22rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.76);
+      color: var(--rose);
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .message-panel {
+      display: grid;
+      align-content: start;
+      gap: 0.8rem;
+      min-height: 100%;
+    }
+
+    .message-tag {
+      display: inline-flex;
+      width: fit-content;
+      padding: 0.45rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(247, 215, 222, 0.55);
+      color: var(--rose);
+    }
+
+    .message-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      color: rgba(91, 49, 64, 0.58);
+      font-size: 0.9rem;
+    }
+
+    .memory-shell {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .memory-lock {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.9rem;
+      align-items: end;
+      padding: 1.15rem;
+      border-radius: var(--radius-lg);
+    }
+
+    .memory-lock label {
+      display: grid;
+      gap: 0.5rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: rgba(91, 49, 64, 0.74);
+    }
+
+    .memory-lock input {
+      width: 100%;
+      padding: 0.95rem 1rem;
+      border-radius: 16px;
+      border: 1px solid rgba(216, 125, 148, 0.2);
+      background: rgba(255, 255, 255, 0.9);
+      font: inherit;
+      color: var(--rose-deep);
+      outline: none;
+    }
+
+    .memory-lock input:focus {
+      border-color: rgba(184, 64, 94, 0.46);
+      box-shadow: 0 0 0 4px rgba(247, 215, 222, 0.55);
+    }
+
+    .memory-submit {
+      height: 52px;
+      padding: 0 1.2rem;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(180deg, #d75a77, #b8405e);
+      color: var(--white);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+      box-shadow: 0 18px 28px rgba(184, 64, 94, 0.16);
+    }
+
+    .memory-submit:hover,
+    .memory-submit:focus-visible {
+      transform: translateY(-3px);
+      outline: none;
+    }
+
+    .memory-status {
+      min-height: 1.5rem;
+      color: var(--rose);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .memory-grid {
+      display: none;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .memory-grid.is-visible {
+      display: grid;
+    }
+
+    .memory-card {
+      position: relative;
+      min-height: 190px;
+      padding: 1.2rem 1.15rem;
+      border-radius: var(--radius-md);
+      display: grid;
+      align-content: start;
+      gap: 0.7rem;
+    }
+
+    .memory-card::before {
+      content: "\2665";
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      color: rgba(223, 190, 116, 0.72);
+      font-size: 1rem;
+    }
+
+    .memory-card h3 {
+      font-size: 2rem;
+      line-height: 1;
+      padding-right: 1.1rem;
+    }
+
+    .section-head {
+      display: grid;
+      gap: 0.8rem;
+      padding: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 4vw, 3rem) 0;
+      max-width: 720px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2.6rem, 6vw, 4.3rem);
+      color: var(--rose-deep);
+    }
+
+    .section-head p {
+      line-height: 1.8;
+      color: var(--text-soft);
+    }
+
+    .featured-quote {
+      margin: 1.5rem clamp(1.2rem, 4vw, 3rem) 0;
+      padding: clamp(1.2rem, 3vw, 1.6rem);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(255, 248, 250, 0.98), rgba(255, 251, 244, 0.94));
+      border: 1px solid rgba(216, 125, 148, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 18px 36px rgba(135, 55, 75, 0.08);
+    }
+
+    .featured-quote p {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      line-height: 1.14;
+      color: var(--rose-deep);
+    }
+
+    .featured-quote span {
+      display: inline-block;
+      margin-top: 0.8rem;
+      color: rgba(91, 49, 64, 0.66);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      padding: 1.5rem clamp(1.2rem, 4vw, 3rem) clamp(2rem, 4vw, 3rem);
+    }
+
+    .quote-card {
+      position: relative;
+      padding: 1.2rem 1.15rem 1.1rem;
+      min-height: 176px;
+      border-radius: var(--radius-md);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 249, 242, 0.85)),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(223, 190, 116, 0.08));
+      border: 1px solid rgba(216, 125, 148, 0.14);
+      box-shadow: 0 18px 32px rgba(135, 55, 75, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 220ms ease, box-shadow 220ms ease;
+    }
+
+    .quote-card::before {
+      content: "\2665";
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      color: rgba(223, 190, 116, 0.7);
+      font-size: 1rem;
+    }
+
+    .quote-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 42px rgba(135, 55, 75, 0.14);
+    }
+
+    .quote-card p {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.6rem;
+      line-height: 1.14;
+      color: var(--rose-deep);
+      padding-right: 1.1rem;
+    }
+
+    .quote-card span {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(91, 49, 64, 0.56);
+      font-weight: 700;
+    }
+
+    .letter-wrap {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1.2rem;
+      padding: clamp(1.2rem, 4vw, 3rem);
+    }
+
+    .letter-card,
+    .promise-card {
+      padding: clamp(1.4rem, 3vw, 2.2rem);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 249, 242, 0.92));
+      border: 1px solid rgba(216, 125, 148, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 20px 40px rgba(135, 55, 75, 0.08);
+    }
+
+    .letter-card {
+      position: relative;
+    }
+
+    .letter-card::before {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border: 1px solid rgba(223, 190, 116, 0.26);
+      border-radius: calc(var(--radius-lg) - 10px);
+      pointer-events: none;
+    }
+
+    .letter-card h2,
+    .promise-card h3 {
+      color: var(--rose-deep);
+    }
+
+    .letter-card h2 {
+      font-size: clamp(2.3rem, 5vw, 3.6rem);
+      margin-bottom: 1rem;
+    }
+
+    .letter-card p {
+      max-width: 58ch;
+      line-height: 1.95;
+      color: var(--text-soft);
+      font-size: 1.05rem;
+    }
+
+    .letter-signature {
+      margin-top: 1.4rem;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.6rem;
+      color: var(--rose);
+    }
+
+    .promise-card {
+      display: grid;
+      align-content: center;
+      gap: 0.9rem;
+      background:
+        radial-gradient(circle at top, rgba(223, 190, 116, 0.16), transparent 52%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(255, 247, 242, 0.95));
+    }
+
+    .promise-card h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1;
+    }
+
+    .promise-card p {
+      line-height: 1.85;
+      color: var(--text-soft);
+    }
+
+    .promise-list {
+      display: grid;
+      gap: 0.65rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .promise-list div::before {
+      content: "\2726";
+      color: var(--gold);
+      margin-right: 0.55rem;
+    }
+
+    .footer-note {
+      text-align: center;
+      padding: 2rem 1rem 0;
+      color: rgba(91, 49, 64, 0.64);
+      font-size: 0.95rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 700ms ease, transform 700ms ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .glow {
+      animation: glow 4.8s ease-in-out infinite;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -2rem;
+      width: 18px;
+      height: 18px;
+      background: linear-gradient(135deg, rgba(215, 90, 119, 0.88), rgba(255, 214, 222, 0.72));
+      transform: rotate(45deg);
+      border-radius: 4px;
+      opacity: 0;
+      animation: floatHeart linear forwards;
+      box-shadow: 0 0 16px rgba(215, 90, 119, 0.24);
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: inherit;
+    }
+
+    .heart::before {
+      top: -50%;
+      left: 0;
+    }
+
+    .heart::after {
+      left: -50%;
+      top: 0;
+    }
+
+    @keyframes drift {
+      from {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      to {
+        transform: translate3d(24px, 36px, 0) scale(1.08);
+      }
+    }
+
+    @keyframes twinkle {
+      from {
+        transform: translateY(0);
+      }
+      to {
+        transform: translateY(-40px);
+      }
+    }
+
+    @keyframes glow {
+      0%, 100% {
+        text-shadow: 0 0 12px rgba(255, 255, 255, 0.7), 0 0 20px rgba(223, 190, 116, 0.24);
+      }
+      50% {
+        text-shadow: 0 0 18px rgba(255, 255, 255, 0.9), 0 0 34px rgba(223, 190, 116, 0.36);
+      }
+    }
+
+    @keyframes floatHeart {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) rotate(45deg) scale(0.6);
+      }
+      10%, 90% {
+        opacity: 0.9;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--drift-x), -115vh, 0) rotate(45deg) scale(var(--scale-end));
+      }
+    }
+
+    @media (max-width: 960px) {
+      .open-me-shell,
+      .letter-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .quotes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .memory-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      main {
+        width: min(100% - 1rem, 1120px);
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 1.65rem 1.25rem 2.2rem;
+      }
+
+      h1 {
+        font-size: clamp(3rem, 18vw, 4.7rem);
+      }
+
+      .hero p,
+      .letter-card p,
+      .section-head p,
+      .promise-card p {
+        line-height: 1.75;
+      }
+
+      .quotes-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .open-grid,
+      .memory-grid,
+      .memory-lock {
+        grid-template-columns: 1fr;
+      }
+
+      .button--heart {
+        width: 152px;
+        height: 58px;
+      }
+
+      .featured-quote p {
+        font-size: clamp(1.65rem, 8vw, 2.3rem);
+      }
+
+      .quote-card {
+        min-height: 150px;
+      }
+
+      .memory-submit {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sparkles" aria-hidden="true"></div>
+  <div class="hearts-layer" id="hearts-layer" aria-hidden="true"></div>
+
+  <main>
+    <section class="hero panel reveal is-visible">
+      <div class="hero__content">
+        <span class="eyebrow">A dreamy little love note</span>
+        <h1 class="glow">Open Me When...</h1>
+        <p>
+          A soft collection of digital love letters for different moods: morning thoughts, sleepy moments,
+          hungry hours, missing-you feelings, wanting-you feelings, and one hidden memory page waiting to be opened.
+        </p>
+        <div class="hero__actions">
+          <a class="button" href="#open-me" style="color: var(--rose-deep); font-weight: 700; text-decoration: none;">Choose a page</a>
+          <button class="button button--heart" id="more-love" type="button" aria-label="Show more love">
+            <span>More Love</span>
+          </button>
+        </div>
+        <p class="hero__note">Each page opens into a soft romantic modal with randomized words, like a little note waiting for the right moment.</p>
+      </div>
+    </section>
+
+    <section class="panel reveal" id="open-me">
+      <div class="open-me-shell">
+        <article class="open-me-card">
+          <h2>Open Me When...</h2>
+          <p>These little buttons are for soft moments. Some answer immediately, one unlocks memories with your date, and one leads to a page still gathering the right apology words.</p>
+          <div class="open-grid">
+            <a class="open-button" href="wake-up.html"><span>Open me</span><strong>When you wake up</strong></a>
+            <a class="open-button" href="napping.html"><span>Open me</span><strong>When you're napping</strong></a>
+            <a class="open-button" href="hungry.html"><span>Open me</span><strong>When you're hungry</strong></a>
+            <a class="open-button" href="miss-me.html"><span>Open me</span><strong>When you miss me</strong></a>
+            <a class="open-button" href="want-me.html"><span>Open me</span><strong>When you want me</strong></a>
+            <a class="open-button open-button--locked" id="locked-memories-button" href="locked-memories.html"><span>Open me</span><strong>Locked memories</strong></a>
+          </div>
+          <a class="sorry-link" href="sorry.html"><span>Extra page</span><strong>Sorry</strong></a>
+        </article>
+
+        <article class="message-panel" id="message-panel">
+          <span class="message-tag">Open the website</span>
+          <h3 id="message-title">Choose the page that fits the moment.</h3>
+          <p id="message-text">Each page has its own romantic modal with randomized short messages and paragraphs, so the note feels fresh every time you open it.</p>
+          <div class="message-footer">
+            <span>Made for tender moods.</span>
+            <span>The locked memories page starts closed, then opens with a hidden message.</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel reveal" id="memories">
+      <div class="section-head">
+        <h2>Locked Memories</h2>
+        <p>Some parts of love deserve a little ceremony. Use the date you started dating to open this part.</p>
+      </div>
+      <div class="memory-shell">
+        <form class="memory-lock" id="memory-form">
+          <label>
+            Password
+            <input id="memory-password" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter the date we started dating">
+          </label>
+          <button class="memory-submit" type="submit">Unlock</button>
+        </form>
+        <div class="memory-status" id="memory-status"></div>
+        <div class="memory-grid" id="memory-grid">
+          <article class="memory-card reveal">
+            <span>Memory 01</span>
+            <h3>The first yes</h3>
+            <p>The kind of beginning that did not need to be loud to matter. Just a quiet moment that kept growing into something real.</p>
+          </article>
+          <article class="memory-card reveal">
+            <span>Memory 02</span>
+            <h3>Late-night sweetness</h3>
+            <p>The conversations that stretched a little longer than expected because neither of us was ready to let the moment end.</p>
+          </article>
+          <article class="memory-card reveal">
+            <span>Memory 03</span>
+            <h3>Your face in my favorite light</h3>
+            <p>The small snapshots in my head that return without warning and still feel like warmth arriving exactly on time.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel reveal" id="quotes">
+      <div class="section-head">
+        <h2>Little Lines For A Big Heart</h2>
+        <p>
+          A collection of sweet, short love notes meant to feel timeless, warm, and close enough to keep.
+          Tap the heart for a new featured line and a small flutter of romance.
+        </p>
+      </div>
+
+      <div class="featured-quote" id="featured-quote">
+        <p id="featured-quote-text">"You are my favorite hello."</p>
+        <span>Featured Love Quote</span>
+      </div>
+
+      <div class="quotes-grid">
+        <article class="quote-card reveal"><p>"You are my favorite hello."</p><span>Love Note 01</span></article>
+        <article class="quote-card reveal"><p>"Love lives in your smile."</p><span>Love Note 02</span></article>
+        <article class="quote-card reveal"><p>"Forever starts with you."</p><span>Love Note 03</span></article>
+        <article class="quote-card reveal"><p>"My heart feels at home with you."</p><span>Love Note 04</span></article>
+        <article class="quote-card reveal"><p>"You make ordinary moments glow."</p><span>Love Note 05</span></article>
+        <article class="quote-card reveal"><p>"Your name sounds like a promise."</p><span>Love Note 06</span></article>
+        <article class="quote-card reveal"><p>"I found peace in your eyes."</p><span>Love Note 07</span></article>
+        <article class="quote-card reveal"><p>"Every heartbeat whispers you."</p><span>Love Note 08</span></article>
+        <article class="quote-card reveal"><p>"You turn my days into poetry."</p><span>Love Note 09</span></article>
+        <article class="quote-card reveal"><p>"Your laugh is my lucky charm."</p><span>Love Note 10</span></article>
+        <article class="quote-card reveal"><p>"My tomorrow looks softer with you."</p><span>Love Note 11</span></article>
+        <article class="quote-card reveal"><p>"Your love feels like morning light."</p><span>Love Note 12</span></article>
+        <article class="quote-card reveal"><p>"I choose your heart every time."</p><span>Love Note 13</span></article>
+        <article class="quote-card reveal"><p>"You are the calm in my stars."</p><span>Love Note 14</span></article>
+        <article class="quote-card reveal"><p>"My sweetest story begins with us."</p><span>Love Note 15</span></article>
+        <article class="quote-card reveal"><p>"With you, even silence feels tender."</p><span>Love Note 16</span></article>
+        <article class="quote-card reveal"><p>"You are the spark behind my smile."</p><span>Love Note 17</span></article>
+        <article class="quote-card reveal"><p>"Love looks beautiful wearing your face."</p><span>Love Note 18</span></article>
+        <article class="quote-card reveal"><p>"You are my always and my easy."</p><span>Love Note 19</span></article>
+        <article class="quote-card reveal"><p>"The world softens when you are near."</p><span>Love Note 20</span></article>
+        <article class="quote-card reveal"><p>"Your heart is my favorite destination."</p><span>Love Note 21</span></article>
+        <article class="quote-card reveal"><p>"You make forever feel beautifully close."</p><span>Love Note 22</span></article>
+      </div>
+    </section>
+
+    <section class="panel reveal" id="letter">
+      <div class="letter-wrap">
+        <article class="letter-card">
+          <h2>A Love Letter In Miniature</h2>
+          <p>
+            Romance is not only candlelight and roses. Sometimes it is the soft pause before a smile,
+            the hand that reaches first, the message that says "made it home," and the feeling of being
+            chosen gently, again and again. Real love is warm, graceful, and bright in the quietest ways.
+            It makes room for wonder, holds close what matters, and turns simple days into something unforgettable.
+          </p>
+          <div class="letter-signature">With all the sweetness of a midnight wish.</div>
+        </article>
+
+        <aside class="promise-card">
+          <h3>Love Feels Like</h3>
+          <p>
+            A little magic in the air, a little gold in the light, and the kind of closeness that makes the world feel softer.
+          </p>
+          <div class="promise-list">
+            <div>Warm hands and honest hearts</div>
+            <div>Quiet joy that lingers</div>
+            <div>Soft words that stay glowing</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <p class="footer-note reveal">A romantic surprise page, wrapped in blush tones, soft glow, and a little floating-heart magic.</p>
+  </main>
+
+  <script>
+    const quotes = [
+      "We work well together, like ICE CREAM & DUNKED WINGS.",
+      "Love lives in your gap, i mean smile.",
+      "Forever starts with you.",
+      "My heart feels at home with you.",
+      "You make ordinary moments glow.",
+      "Your name sounds like a promise.",
+      "I found peace in your eyes.",
+      "My heartbeat whispers your name.",
+      "You turn my days into poetry.",
+      "Your laugh is my lucky charm, especially the cackle.",
+      "My tomorrow looks softer with you.",
+      "Your love feels like morning light.",
+      "I choose your heart every time.",
+      "You are the calm in my stars.",
+      "My sweetest story begins with us, like our first kiss after some ice cream from STEERS.",
+      "With you, even silence feels tender.",
+      "You are the spark behind my smile.",
+      "Love looks beautiful wearing your face.",
+      "You are my always and my easy.",
+      "The world softens when you are near.",
+      "Your heart is my favorite destination.",
+      "You make forever feel beautifully close."
+    ];
+
+    const heartsLayer = document.getElementById("hearts-layer");
+    const featuredQuoteText = document.getElementById("featured-quote-text");
+    const moreLoveButton = document.getElementById("more-love");
+    const memoryForm = document.getElementById("memory-form");
+    const memoryPassword = document.getElementById("memory-password");
+    const memoryStatus = document.getElementById("memory-status");
+    const memoryGrid = document.getElementById("memory-grid");
+    const memoryCards = document.querySelectorAll(".memory-card");
+    const revealItems = document.querySelectorAll(".reveal");
+    let quoteIndex = 0;
+
+    function createHeart(xPosition) {
+      const heart = document.createElement("span");
+      heart.className = "heart";
+      const size = 12 + Math.random() * 22;
+      heart.style.left = xPosition ?? `${Math.random() * 100}%`;
+      heart.style.width = `${size}px`;
+      heart.style.height = `${size}px`;
+      heart.style.opacity = "0";
+      heart.style.animationDuration = `${6 + Math.random() * 5}s`;
+      heart.style.animationDelay = `${Math.random() * 1.2}s`;
+      heart.style.setProperty("--drift-x", `${-50 + Math.random() * 100}px`);
+      heart.style.setProperty("--scale-end", `${0.8 + Math.random() * 0.8}`);
+      heartsLayer.appendChild(heart);
+
+      heart.addEventListener("animationend", () => {
+        heart.remove();
+      });
+    }
+
+    function pulseOfLove(burstCount = 10) {
+      for (let i = 0; i < burstCount; i += 1) {
+        const spread = 40 + Math.random() * 20;
+        createHeart(`calc(50% + ${(Math.random() - 0.5) * spread}%)`);
+      }
+    }
+
+    function rotateFeaturedQuote() {
+      quoteIndex = (quoteIndex + 1) % quotes.length;
+      featuredQuoteText.style.opacity = "0";
+      featuredQuoteText.style.transform = "translateY(10px)";
+
+      window.setTimeout(() => {
+        featuredQuoteText.textContent = `"${quotes[quoteIndex]}"`;
+        featuredQuoteText.style.opacity = "1";
+        featuredQuoteText.style.transform = "translateY(0)";
+      }, 180);
+    }
+
+    memoryForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      if (memoryPassword.value.trim() === "24082024") {
+        memoryGrid.classList.add("is-visible");
+        memoryStatus.textContent = "Unlocked. These little memories are yours.";
+        memoryCards.forEach((card) => card.classList.add("is-visible"));
+        pulseOfLove(16);
+      } else {
+        memoryGrid.classList.remove("is-visible");
+        memoryStatus.textContent = "That password is not quite right yet.";
+        memoryCards.forEach((card) => card.classList.remove("is-visible"));
+      }
+    });
+
+    moreLoveButton.addEventListener("click", () => {
+      rotateFeaturedQuote();
+      pulseOfLove(14);
+    });
+
+    window.setInterval(() => {
+      createHeart();
+    }, 900);
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.18 });
+
+    revealItems.forEach((item) => {
+      if (!item.classList.contains("is-visible")) {
+        observer.observe(item);
+      }
+    });
+
+    featuredQuoteText.style.transition = "opacity 220ms ease, transform 220ms ease";
+    pulseOfLove(8);
+  </script>
+</body>
+</html>

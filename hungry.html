@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open Me When You're Hungry</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="hungry">
+  <div class="sparkles" aria-hidden="true"></div>
+  <div class="hearts-layer" id="hearts-layer" aria-hidden="true"></div>
+
+  <main class="page-shell">
+    <a class="back-link" href="index.html">Back to all letters</a>
+
+    <section class="hero-card reveal is-visible">
+      <div class="detail-layout">
+        <article>
+          <span class="eyebrow" id="page-tag"></span>
+          <p class="script-line">A warm little note</p>
+          <h1 class="detail-title" id="page-title"></h1>
+          <p class="detail-copy" id="page-intro"></p>
+          <div class="action-group">
+            <button class="action-button" id="open-note-button" type="button"><span id="button-label">Open note</span></button>
+          </div>
+        </article>
+
+        <aside class="detail-side">
+          <h3 id="side-title"></h3>
+          <p id="side-copy"></p>
+          <div class="locked-note" id="locked-note" hidden>
+            <span class="detail-tag">Locked</span>
+            <p id="locked-note-text"></p>
+          </div>
+        </aside>
+      </div>
+
+      <article class="reveal-card" id="reveal-card">
+        <span>Opened just now</span>
+        <h3 id="reveal-message"></h3>
+        <p id="reveal-paragraph"></p>
+      </article>
+    </section>
+  </main>
+
+  <div class="modal" id="note-modal" aria-hidden="true">
+    <article class="modal-card">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Close">&times;</button>
+      <span class="modal-mini" id="modal-mini"></span>
+      <h2 class="modal-message" id="modal-message"></h2>
+      <p class="modal-copy modal-paragraph" id="modal-paragraph"></p>
+    </article>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

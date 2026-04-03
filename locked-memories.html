@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open Me: Locked Memories</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="locked-memories">
+  <div class="sparkles" aria-hidden="true"></div>
+  <div class="hearts-layer" id="hearts-layer" aria-hidden="true"></div>
+
+  <main class="page-shell">
+    <a class="back-link" href="index.html">Back to all letters</a>
+
+    <section class="hero-card reveal is-visible">
+      <div class="detail-layout">
+        <article>
+          <span class="eyebrow" id="page-tag"></span>
+          <p class="script-line">A hidden little memory</p>
+          <h1 class="detail-title" id="page-title"></h1>
+          <p class="detail-copy" id="page-intro"></p>
+          <div class="action-group">
+            <button class="action-button" id="open-note-button" type="button"><span id="button-label">Unlock</span></button>
+          </div>
+        </article>
+
+        <aside class="detail-side">
+          <h3 id="side-title"></h3>
+          <p id="side-copy"></p>
+          <div class="locked-note" id="locked-note" hidden>
+            <span class="detail-tag">Locked</span>
+            <p id="locked-note-text"></p>
+          </div>
+        </aside>
+      </div>
+
+      <article class="reveal-card" id="reveal-card">
+        <span>Unlocked now</span>
+        <h3 id="reveal-message"></h3>
+        <p id="reveal-paragraph"></p>
+      </article>
+
+      <section class="memory-gallery" id="memory-gallery" aria-label="Memory photos">
+        <figure class="memory-photo reveal">
+          <img src="images/0D4E9EF9-09C0-4E21-BA87-9CFA2BC42DC2_L0_001-02_03_2025, 07_27_51.png" alt="A sweet memory photo">
+          <figcaption>A tiny piece of us, kept here like a pressed flower between pages.</figcaption>
+        </figure>
+        <figure class="memory-photo reveal">
+          <img src="images/2F5C2E3C-CB1E-43D1-BAB8-512C47B95006_L0_001-23_04_2025, 13_25_23.jpg" alt="A sweet memory photo">
+          <figcaption>The kind of moment that stays soft in my head long after the day ends.</figcaption>
+        </figure>
+        <figure class="memory-photo reveal">
+          <img src="images/4274517B-22F4-49A0-A629-84EC6287AE9E_L0_001-23_04_2025, 13_29_10.jpg" alt="A sweet memory photo">
+          <figcaption>A little proof that love can live quietly and still feel unforgettable.</figcaption>
+        </figure>
+        <figure class="memory-photo reveal">
+          <img src="images/4D1C0518-3B62-4DB9-AA56-670D8087BBA8_L0_001-02_03_2025, 07_31_34.png" alt="A sweet memory photo">
+          <figcaption>One of those snapshots that makes my heart pause and smile all over again.</figcaption>
+        </figure>
+        <figure class="memory-photo reveal">
+          <img src="images/4e22b59d-b497-45f7-86de-1b1e669cc544.jpg" alt="A sweet memory photo">
+          <figcaption>Still warm with the feeling of being there, even now.</figcaption>
+        </figure>
+        <figure class="memory-photo reveal">
+          <img src="images/72F5FBB7-9F76-48D9-9FC4-4BCADF098C56_L0_001-23_04_2025, 13_30_03.jpg" alt="A sweet memory photo">
+          <figcaption>A memory I would choose to revisit even in complete silence.</figcaption>
+        </figure>
+        <figure class="memory-photo reveal">
+          <img src="images/BA17C148-54B5-4ECD-BA92-EA23E7C79B77_L0_001-23_04_2025, 13_26_49.jpg" alt="A sweet memory photo">
+          <figcaption>One more little corner of us, saved because it mattered.</figcaption>
+        </figure>
+        <figure class="memory-photo reveal">
+          <img src="images/D3FDD5CE-3252-4F71-BE28-0CE7AE1D425E_L0_001-02_03_2025, 07_30_36.png" alt="A sweet memory photo">
+          <figcaption>The sort of memory that turns into tenderness every time I look back.</figcaption>
+        </figure>
+        <figure class="memory-photo reveal">
+          <img src="images/D49B75FB-F249-4BD9-9FD7-89F647E92E8E_L0_001-23_04_2025, 13_26_14.jpg" alt="A sweet memory photo">
+          <figcaption>A beautiful ordinary second that became precious because it was ours.</figcaption>
+        </figure>
+        <figure class="memory-photo reveal">
+          <img src="images/D69BEF4C-CD2F-435D-8399-68BD32FBEB0B_L0_001-23_04_2025, 13_27_20.jpg" alt="A sweet memory photo">
+          <figcaption>Even the smallest memory of you somehow keeps glowing.</figcaption>
+        </figure>
+        <figure class="memory-photo reveal">
+          <img src="images/IMG_9917.jpg" alt="A sweet memory photo">
+          <figcaption>Saved here like a love note in picture form, waiting to be reopened.</figcaption>
+        </figure>
+      </section>
+    </section>
+  </main>
+
+  <div class="modal" id="note-modal" aria-hidden="true">
+    <article class="modal-card">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Close">&times;</button>
+      <span class="modal-mini" id="modal-mini"></span>
+      <h2 class="modal-message" id="modal-message"></h2>
+      <p class="modal-copy modal-paragraph" id="modal-paragraph"></p>
+    </article>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
